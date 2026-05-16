@@ -1,0 +1,30 @@
+[12]    INFO BOOT  : firmware starting
+[22]    INFO EEPROM: layout OK
+[24]    INFO KEYPAD: ready
+[25]    INFO AUTH  : credentials loaded
+[26]    INFO SERVO : init locked
+[1227]  INFO FSM   : transition=1          ; → IDLE
+[5034]  INFO FSM   : transition=2          ; user pressed '#', → ENTER_PASSWORD
+[5210]  DBG  KEYPAD: press
+[5374]  DBG  KEYPAD: press
+[5511]  DBG  KEYPAD: press
+[5688]  DBG  KEYPAD: press                 ; buffer full
+[5689]  INFO FSM   : transition=3          ; → VERIFY_PASSWORD
+[5690]  INFO FSM   : transition=4          ; → ACCESS_GRANTED
+[5691]  INFO SERVO : unlock
+[5692]  INFO ALARM : granted cue
+[10692] INFO FSM   : transition=1          ; auto-relock, → IDLE
+[10693] INFO SERVO : lock
+[15044] INFO FSM   : transition=2
+[15201] DBG  KEYPAD: press
+[15402] DBG  KEYPAD: press
+[15577] DBG  KEYPAD: press
+[15749] DBG  KEYPAD: press
+[15750] INFO FSM   : transition=3
+[15751] WARN AUTH  : wrong PIN
+[15752] INFO FSM   : transition=5          ; → ACCESS_DENIED
+[17253] INFO FSM   : transition=2          ; back to ENTER_PASSWORD
+...
+[42010] WARN AUTH  : lockout engaged
+[42011] INFO FSM   : transition=6          ; → LOCKED_OUT
+[72012] INFO FSM   : transition=1          ; lockout expired, → IDLE

@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> SYSTEM_BOOT
+    SYSTEM_BOOT --> IDLE
+    IDLE --> ENTER_PASSWORD: '#'
+    ENTER_PASSWORD --> VERIFY_PASSWORD: buffer full
+    ENTER_PASSWORD --> IDLE: timeout
+    VERIFY_PASSWORD --> ACCESS_GRANTED: PIN OK
+    VERIFY_PASSWORD --> ACCESS_DENIED: PIN wrong
+    VERIFY_PASSWORD --> LOCKED_OUT: attempts >= max
+    ACCESS_DENIED --> ENTER_PASSWORD
+    ACCESS_GRANTED --> IDLE: hold expires
+    ACCESS_GRANTED --> ADMIN_MODE: 'A'
+    LOCKED_OUT --> IDLE: expires
+    LOCKED_OUT --> ALARM_TRIGGERED: repeated lockouts
+    ADMIN_MODE --> CHANGE_PASSWORD: 'A'
+    ADMIN_MODE --> IDLE: 'D'/timeout
+    CHANGE_PASSWORD --> IDLE
+    ALARM_TRIGGERED --> IDLE: admin override

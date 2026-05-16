@@ -1,0 +1,52 @@
+{
+    "version": 1,
+    "author": "Embedded Access Control",
+    "editor": "wokwi",
+    "parts": [
+        { "type": "wokwi-arduino-uno",    "id": "uno",     "top": 0,    "left": 0,   "attrs": {} },
+        { "type": "wokwi-membrane-keypad","id": "kp",      "top": -110, "left": 250, "attrs": { "columns": "4", "rows": "4" } },
+        { "type": "wokwi-lcd1602",        "id": "lcd",     "top": -200, "left": -60, "attrs": { "pins": "full" } },
+        { "type": "wokwi-servo",          "id": "servo",   "top": 100,  "left": 300, "attrs": {} },
+        { "type": "wokwi-buzzer",         "id": "buzzer",  "top": 200,  "left": 250, "attrs": { "volume": "0.1" } },
+        { "type": "wokwi-led",            "id": "led_g",   "top": 200,  "left": 100, "attrs": { "color": "green" } },
+        { "type": "wokwi-led",            "id": "led_r",   "top": 200,  "left": 160, "attrs": { "color": "red"   } },
+        { "type": "wokwi-resistor",       "id": "r_g",     "top": 250,  "left": 100, "attrs": { "value": "220" } },
+        { "type": "wokwi-resistor",       "id": "r_r",     "top": 250,  "left": 160, "attrs": { "value": "220" } }
+    ],
+    "connections": [
+        [ "uno:GND.1", "kp:R4",   "black", [] ],
+        [ "kp:R1", "uno:9", "green",  [] ],
+        [ "kp:R2", "uno:8", "green",  [] ],
+        [ "kp:R3", "uno:7", "green",  [] ],
+        [ "kp:R4", "uno:6", "green",  [] ],
+        [ "kp:C1", "uno:5", "yellow", [] ],
+        [ "kp:C2", "uno:4", "yellow", [] ],
+        [ "kp:C3", "uno:3", "yellow", [] ],
+        [ "kp:C4", "uno:2", "yellow", [] ],
+
+        [ "lcd:VSS", "uno:GND.2", "black", [] ],
+        [ "lcd:VDD", "uno:5V",    "red",   [] ],
+        [ "lcd:RW",  "uno:GND.2", "black", [] ],
+        [ "lcd:RS",  "uno:A0",    "blue",  [] ],
+        [ "lcd:E",   "uno:A1",    "blue",  [] ],
+        [ "lcd:D4",  "uno:A2",    "blue",  [] ],
+        [ "lcd:D5",  "uno:A3",    "blue",  [] ],
+        [ "lcd:D6",  "uno:12",    "blue",  [] ],
+        [ "lcd:D7",  "uno:13",    "blue",  [] ],
+
+        [ "servo:PWM", "uno:10",   "orange", [] ],
+        [ "servo:V+",  "uno:5V",   "red",    [] ],
+        [ "servo:GND", "uno:GND.2","black",  [] ],
+
+        [ "buzzer:1",  "uno:11",   "orange", [] ],
+        [ "buzzer:2",  "uno:GND.2","black",  [] ],
+
+        [ "uno:A4",  "r_g:1",      "orange", [] ],
+        [ "r_g:2",   "led_g:A",    "orange", [] ],
+        [ "led_g:C", "uno:GND.2",  "black",  [] ],
+
+        [ "uno:A5",  "r_r:1",      "orange", [] ],
+        [ "r_r:2",   "led_r:A",    "orange", [] ],
+        [ "led_r:C", "uno:GND.2",  "black",  [] ]
+    ]
+}

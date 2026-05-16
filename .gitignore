@@ -1,0 +1,10 @@
+.pio/
+.pioenvs/
+.piolibdeps/
+.vscode/
+.idea/
+*.elf
+*.hex
+*.o
+*.a
+.DS_Store
